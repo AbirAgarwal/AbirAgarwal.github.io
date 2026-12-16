@@ -40,7 +40,7 @@
       }, 480);
       // Force a reflow so the bar transition runs.
       void introBar.offsetWidth;
-      introBar.style.width = '100%';
+      introBar.style.transform = 'scaleX(1)';
       var done = window.setTimeout(function () { window.clearInterval(stepTimer); finishIntro(); }, 1500);
       var skip = function () { window.clearTimeout(done); window.clearInterval(stepTimer); finishIntro(); };
       introSkip.addEventListener('click', skip);
@@ -100,30 +100,45 @@
     revealEls.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- mobile menu (with focus handling) ---------- */
+  /* ---------- mobile menu (focus, keyboard and inert background) ---------- */
   var toggle = $('#menuToggle');
   var nav = $('#siteNav');
-  function setMenu(open) {
+  var background = document.querySelectorAll('main, footer');
+  function setMenu(open, keepFocus) {
+    var wasOpen = nav.classList.contains('is-open');
+    if (open === wasOpen) return;
     nav.classList.toggle('is-open', open);
     header.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Menu';
     doc.classList.toggle('is-locked', open);
-    if (open) { var first = navLinks[0]; if (first) first.focus(); }
+    for (var i = 0; i < background.length; i++) {
+      if (open) background[i].setAttribute('inert', ''); else background[i].removeAttribute('inert');
+    }
+    if (open) {
+      // Defer so the newly visible links are focusable when focus moves.
+      void nav.offsetWidth;
+      if (navLinks[0]) navLinks[0].focus();
+    } else if (!keepFocus) {
+      toggle.focus();
+    }
   }
   toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
-  navLinks.forEach(function (a) { a.addEventListener('click', function () { if (nav.classList.contains('is-open')) setMenu(false); }); });
+  navLinks.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) {
     if (!nav.classList.contains('is-open')) return;
-    if (e.key === 'Escape') { setMenu(false); toggle.focus(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); setMenu(false); return; }
     if (e.key === 'Tab') {
+      // Focus cycles only through the menu links and the close button.
       var focusables = navLinks.concat([toggle]);
       var first = focusables[0], last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      var idx = focusables.indexOf(document.activeElement);
+      if (idx === -1) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if (e.shiftKey && idx === 0) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && idx === focusables.length - 1) { e.preventDefault(); first.focus(); }
     }
   });
-  window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) setMenu(false, true); });
 
   /* ---------- custom cursor (fine pointers only) ---------- */
   if (finePointer && !reduceMotion) {

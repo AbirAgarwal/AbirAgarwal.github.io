@@ -62,7 +62,7 @@ em{font-style:italic}
 .intro__mark span{color:var(--champagne);font-style:italic}
 .intro__line{min-height:1.4em}
 .intro__bar{height:1px;background:var(--line-2);margin:14px 0 18px;overflow:hidden}
-.intro__bar i{display:block;height:1px;width:0;background:var(--champagne)}
+.intro__bar i{display:block;height:1px;width:100%;background:var(--champagne);transform:scaleX(0);transform-origin:0 50%}
 .intro__skip{position:absolute;right:24px;bottom:24px;padding:8px 2px;border-bottom:1px solid var(--line-2)}
 .intro__skip:hover{color:var(--ivory)}
 
@@ -314,7 +314,7 @@ em{font-style:italic}
 .js.ready .hero__title .word{transform:translate3d(0,0,0)}
 .js .hero__title .line:nth-child(2) .word{transition-delay:.12s}
 .js.ready .hero__title .word[data-parallax]{transform:translate3d(0,var(--py,0px),0)}
-.js .intro__bar i{transition:width 1.2s var(--ease)}
+.js .intro__bar i{transition:transform 1.2s var(--ease)}
 .js .timeline li{opacity:0;transform:translateX(-10px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .timeline li.is-in{opacity:1;transform:none}
 
