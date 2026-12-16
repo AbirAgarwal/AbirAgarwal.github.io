@@ -1,19 +1,22 @@
-# ABIR.OS — Personal Developer Operating System
+# ABIR.OS
 
-A desktop-inspired personal portfolio for Abir Agarwal, with responsive mobile layout.
+Personal developer portfolio of Abir Agarwal: software developer, AI/ML enthusiast and founder of TantraYantra.
 
-## Files
-- `index.html` — portfolio structure
-- `style.css` — visual design and responsive layout
-- `script.js` — interactive desktop apps and portfolio content
+Live site: https://abiragarwal.github.io/
 
-## Deploy / update on GitHub Pages
-Upload all four files directly to the root of the `abiragarwal.github.io` repository and commit the changes.
+## Structure
 
-## Included content
-- About, skills, credentials, contact, and project windows
-- Nova personal project
-- TantraYantra independent technology venture and PeopleLens first product
-- Responsive phone layout
+- `index.html` — all page content and structured data
+- `styles.css` — design system and responsive layout
+- `script.js` — intro, scroll reveals, navigation, GitHub repository list (no dependencies)
+- `assets/fonts/` — self-hosted Fraunces and Geist fonts (SIL Open Font License, see the licence files)
+- `assets/img/` — DrishtiX splash image, favicon, social-share image
+- `site.webmanifest`, `robots.txt`, `sitemap.xml`
 
-External links and product status should be kept current as the projects evolve.
+## Preview this branch locally
+
+Open the folder in any static server, for example:
+
+    npx serve .
+
+Then visit the printed address. The GitHub Pages site serves `main`, so this branch is not live until it is merged.

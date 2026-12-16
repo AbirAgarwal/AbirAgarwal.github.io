@@ -1,30 +1,234 @@
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const boot=$('#boot'), desktop=$('#desktop'), layer=$('#windowLayer'), launcher=$('#launcher');
-setTimeout(()=>{boot.classList.add('hidden');desktop.classList.remove('hidden')},1900);
-setTimeout(()=>$('#bootStatus').textContent='LOADING DESKTOP',650);
-function clock(){const d=new Date();let t=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});$('#topClock').textContent=t;$('#dockClock').textContent=t;$('#topDate').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'2-digit'}).toUpperCase()}clock();setInterval(clock,1000);
-const apps={
-about:{title:'About Me',icon:'◈',body:`<div class="eyebrow">PROFILE / 001</div><h2>Curiosity drives <em>everything.</em></h2><p>I'm Abir Agarwal, a second-year B.Tech student in Computer Science and Engineering (Artificial Intelligence & Machine Learning) at SRM Institute of Science and Technology. I'm interested in practical AI systems, software development, and automation—especially tools that make everyday workflows smarter.</p><p>I enjoy learning by building, experimenting with ideas, and improving my problem-solving skills through projects and coding practice.</p><div class="info-grid"><div class="info-tile"><small>EDUCATION</small><b>B.Tech CSE (AI/ML)</b></div><div class="info-tile"><small>INSTITUTION</small><b>SRM Institute of Science and Technology</b></div><div class="info-tile"><small>YEAR</small><b>Second year</b></div><div class="info-tile"><small>LOCATION</small><b>Chennai, India</b></div></div><p class="small-note">Currently strengthening my foundations in programming, AI/ML, and software development.</p>`},
-projects:{title:'Projects & Ventures',icon:'▧',body:`<div class="eyebrow">BUILDS / 002</div><h2>Learning by <em>building.</em></h2><div class="project-list single-project"><div class="project-card"><div class="project-symbol">T</div><small>TECHNOLOGY VENTURE · FOUNDER & BUILDER</small><h3>TantraYantra</h3><p>An independent technology venture focused on helping people through practical digital solutions—building its own products and creating apps and websites around real customer needs.</p><span class="project-status">INDEPENDENT TECHNOLOGY VENTURE</span><a href="https://tantrayantra.github.io/tantrayantra-website/" target="_blank" rel="noreferrer">Explore TantraYantra ↗</a></div><div class="project-card"><div class="project-symbol">P</div><small>FIRST PRODUCT · DESKTOP-FIRST APP</small><h3>PeopleLens</h3><p>A photo-management application focused on helping people organize and manage their personal photo libraries.</p><span class="project-status">TANTRAYANTRA PRODUCT</span></div><div class="project-card"><div class="project-symbol">N</div><small>PYTHON · VOICE ASSISTANT</small><h3>Nova</h3><p>A voice assistant designed to help with everyday tasks and basic hands-free computer control.</p><span class="project-status">PERSONAL PROJECT</span><a href="https://github.com/AbirAgarwal/NOVA" target="_blank" rel="noreferrer">View Nova repository ↗</a></div><div class="project-note"><div class="eyebrow">MORE IN THE WORKS</div><h3>One project at a time.</h3><p>I'm continuing to learn and build. More projects will appear here as they become ready to share.</p></div></div>`},
-venture:{title:'TantraYantra',icon:'✳',body:`<div class="eyebrow">VENTURE / 008</div><h2>Innovating Tomorrow <em>Together.</em></h2><p>TantraYantra is an independent technology venture built around a simple idea: help people by creating useful technology. It develops its own products and builds apps and websites based on actual customer needs.</p><div class="info-grid"><div class="info-tile"><small>ROLE</small><b>Founder & Builder</b></div><div class="info-tile"><small>FOCUS</small><b>Practical technology solutions</b></div><div class="info-tile"><small>FIRST PRODUCT</small><b>PeopleLens</b></div><div class="info-tile"><small>APPROACH</small><b>Products & custom builds</b></div></div><div class="project-card" style="margin-top:16px"><small>FIRST PRODUCT · DESKTOP-FIRST</small><h3>PeopleLens</h3><p>A photo-management application for organizing and managing personal photo libraries.</p><span class="project-status">BUILT UNDER TANTRAYANTRA</span></div><div class="contact-links"><a href="https://tantrayantra.github.io/tantrayantra-website/" target="_blank" rel="noreferrer">Visit TantraYantra website ↗</a></div>`},
-skills:{title:'Skills',icon:'✳',body:`<div class="eyebrow">TOOLKIT / 003</div><h2>Tools I'm <em>working with.</em></h2><p>My current programming, development, and learning areas. This list reflects my learning journey rather than claiming expert-level proficiency.</p><div class="skill-group"><h3>PROGRAMMING</h3><div class="skill-list">${['Python','C','Java','JavaScript'].map(x=>`<span class="skill">${x}</span>`).join('')}</div></div><div class="skill-group"><h3>DEVELOPMENT TOOLS</h3><div class="skill-list">${['HTML & CSS','Tkinter','Git','GitHub','Automation'].map(x=>`<span class="skill">${x}</span>`).join('')}</div></div><div class="skill-group"><h3>AREAS OF INTEREST</h3><div class="skill-list">${['Artificial Intelligence','Machine Learning','Software Development','Problem Solving'].map(x=>`<span class="skill">${x}</span>`).join('')}</div></div>`},
-credentials:{title:'Credentials',icon:'◇',body:`<div class="eyebrow">LEARNING LOG / 004</div><h2>Learning, <em>always.</em></h2><div class="credential"><b>Google AI Essentials</b><span>Google</span></div><div class="credential"><b>Celonis Foundations</b><span>Celonis Academy · Aug 2026</span></div><div class="credential"><b>Ethical Hacking</b><span>Certificate</span></div><div class="credential"><b>Web Development</b><span>Certificate</span></div><div class="credential"><b>UI/UX</b><span>Certificate</span></div><div class="credential"><b>Machine Learning</b><span>Certificate</span></div><div class="credential"><b>Java</b><span>Certificate</span></div><div class="credential"><b>NxtWave</b><span>Certificate</span></div><p class="small-note">Issuer names, issue dates, and verification links will be added after checking each original certificate.</p>`},
-github:{title:'GitHub',icon:'⌘',body:`<div class="eyebrow">CODE / 005</div><h2>Build in <em>public.</em></h2><p>Explore my GitHub profile for repositories, coding practice, experiments, and projects as I continue building.</p><div class="contact-links"><a href="https://github.com/AbirAgarwal" target="_blank" rel="noreferrer">github.com/AbirAgarwal ↗</a></div>`},
-terminal:{title:'Terminal',icon:'›_',body:`<div class="eyebrow">SHELL / 006</div><div class="terminal" id="termOut">ABIR.OS [Version 6.0]<br>Personal developer environment.<br>Type <b>help</b> to see available commands.<br><br></div><div class="terminal-input"><span>abir@desktop:~$</span><input id="termInput" autocomplete="off" placeholder="type a command..."></div>`},
-contact:{title:'Connect',icon:'↗',body:`<div class="eyebrow">CONTACT / 007</div><h2>Let's build <em>something useful.</em></h2><p>I'm open to learning opportunities, collaboration, and conversations around AI, software development, and practical technology projects.</p><div class="contact-links"><a href="mailto:abiragarwal1501@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/abir-agarwal-27232a372" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/AbirAgarwal" target="_blank" rel="noreferrer">GitHub ↗</a></div><p class="email-display">abiragarwal1501@gmail.com</p>`}
-};
-let z=100,offset=0;
-function openApp(key){const a=apps[key];if(!a)return;launcher.classList.add('hidden');let old=$(`[data-window="${key}"]`);if(old){old.classList.remove('minimized');focus(old);return}
-const win=document.createElement('section');win.className='window active';win.dataset.window=key;win.style.zIndex=++z;win.style.left=`${Math.max(110,innerWidth/2-300+(offset%5)*24)}px`;win.style.top=`${Math.max(90,innerHeight/2-230+(offset%5)*18)}px`;offset++;
-win.innerHTML=`<div class="window-bar"><div class="window-title"><i>${a.icon}</i>${a.title}</div><div class="window-controls"><button data-action="min">−</button><button data-action="max">□</button><button data-action="close">×</button></div></div><div class="window-content">${a.body}</div>`;
-layer.appendChild(win);focus(win);win.addEventListener('mousedown',()=>focus(win));
-win.querySelector('[data-action=close]').onclick=()=>win.remove();
-win.querySelector('[data-action=min]').onclick=()=>{win.classList.add('minimized');win.style.display='none'};
-win.querySelector('[data-action=max]').onclick=()=>win.classList.toggle('maximized');
-drag(win);if(key==='terminal'){const input=win.querySelector('#termInput');input.focus();input.addEventListener('keydown',e=>{if(e.key==='Enter'){const cmd=input.value.trim().toLowerCase(),out=win.querySelector('#termOut');let msg={help:'Commands: help, about, projects, skills, github, contact, clear, whoami',about:'Abir Agarwal · B.Tech CSE (AI/ML), SRMIST',projects:'TantraYantra · PeopleLens · Nova',skills:'Python · C · Java · JavaScript · AI/ML · Tkinter',github:'Opening GitHub profile...',contact:'Find me on LinkedIn or GitHub.',whoami:'abir@abir-os',venture:'TantraYantra · Independent technology venture',clear:''}[cmd];if(cmd==='clear')out.innerHTML='';else{out.innerHTML+=`<br><span style="color:#62e8df">abir@desktop:~$</span> ${input.value}<br>${msg||'Command not found. Type help.'}<br>`;out.scrollTop=out.scrollHeight}if(cmd==='github')window.open('https://github.com/AbirAgarwal','_blank');input.value=''}})}}
-function focus(w){$$('.window').forEach(x=>x.classList.remove('active'));w.classList.add('active');w.style.zIndex=++z}
-function drag(w){const bar=w.querySelector('.window-bar');let sx,sy,ox,oy,move=false;bar.addEventListener('mousedown',e=>{if(e.target.closest('button')||w.classList.contains('maximized'))return;move=true;sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop;focus(w)});window.addEventListener('mousemove',e=>{if(!move)return;w.style.left=Math.max(0,ox+e.clientX-sx)+'px';w.style.top=Math.max(54,oy+e.clientY-sy)+'px'});window.addEventListener('mouseup',()=>move=false)}
-$$('[data-app]').forEach(b=>{b.addEventListener('click',()=>openApp(b.dataset.app));if(b.classList.contains('desk-icon'))b.addEventListener('dblclick',()=>openApp(b.dataset.app))});
-function toggleLauncher(){launcher.classList.toggle('hidden')}$('#appsButton').onclick=toggleLauncher;$('#dockLauncher').onclick=toggleLauncher;$('#closeLauncher').onclick=()=>launcher.classList.add('hidden');
-$('#restart').onclick=()=>{layer.innerHTML='';launcher.classList.add('hidden');desktop.classList.add('hidden');boot.classList.remove('hidden');$('#bootStatus').textContent='RESTARTING WORKSPACE';setTimeout(()=>{boot.classList.add('hidden');desktop.classList.remove('hidden')},1900)};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')launcher.classList.add('hidden');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();toggleLauncher()}});
+/* ABIR.OS — interactions. Progressive enhancement: the page is readable without this file. */
+(function () {
+  'use strict';
+
+  var doc = document.documentElement;
+  doc.classList.replace('no-js', 'js');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- intro (once per session, skippable) ---------- */
+  var intro = $('#intro');
+  var introBar = $('#introBar');
+  var introStatus = $('#introStatus');
+  var introSkip = $('#introSkip');
+  var introSeen = false;
+  try { introSeen = sessionStorage.getItem('abiros-intro') === '1'; } catch (e) {}
+
+  function finishIntro() {
+    if (!intro || intro.classList.contains('is-done')) return;
+    intro.classList.add('is-done');
+    intro.setAttribute('aria-hidden', 'true');
+    intro.setAttribute('inert', '');
+    doc.classList.add('ready');
+    try { sessionStorage.setItem('abiros-intro', '1'); } catch (e) {}
+    window.setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 800);
+  }
+
+  if (intro) {
+    if (reduceMotion || introSeen) {
+      finishIntro();
+    } else {
+      intro.removeAttribute('aria-hidden');
+      var steps = ['Starting personal environment', 'Loading projects', 'Ready'];
+      var i = 0;
+      var stepTimer = window.setInterval(function () {
+        i = Math.min(i + 1, steps.length - 1);
+        introStatus.textContent = steps[i];
+      }, 480);
+      // Force a reflow so the bar transition runs.
+      void introBar.offsetWidth;
+      introBar.style.width = '100%';
+      var done = window.setTimeout(function () { window.clearInterval(stepTimer); finishIntro(); }, 1500);
+      var skip = function () { window.clearTimeout(done); window.clearInterval(stepTimer); finishIntro(); };
+      introSkip.addEventListener('click', skip);
+      document.addEventListener('keydown', function onKey(e) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { skip(); document.removeEventListener('keydown', onKey); }
+      });
+    }
+  } else {
+    doc.classList.add('ready');
+  }
+
+  /* ---------- header, progress and scroll-spy ---------- */
+  var header = $('#siteHeader');
+  var progress = $('#progress');
+  var navLinks = $$('#siteNav a[data-spy]');
+  var spyTargets = navLinks.map(function (a) { return $('#' + a.getAttribute('data-spy')); }).filter(Boolean);
+  var ticking = false;
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    var max = (document.documentElement.scrollHeight - window.innerHeight) || 1;
+    header.classList.toggle('is-scrolled', y > 24);
+    progress.style.transform = 'scaleX(' + Math.min(1, y / max) + ')';
+
+    var probe = window.innerHeight * 0.35;
+    var current = null;
+    spyTargets.forEach(function (sec) { if (sec.getBoundingClientRect().top <= probe) current = sec.id; });
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('data-spy') === current;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+
+    if (!reduceMotion) {
+      $$('[data-parallax]').forEach(function (el) {
+        var f = parseFloat(el.getAttribute('data-parallax')) || 0;
+        el.style.setProperty('--py', (y * f).toFixed(1) + 'px');
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = $$('.reveal, .timeline li');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- mobile menu (with focus handling) ---------- */
+  var toggle = $('#menuToggle');
+  var nav = $('#siteNav');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Menu';
+    doc.classList.toggle('is-locked', open);
+    if (open) { var first = navLinks[0]; if (first) first.focus(); }
+  }
+  toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+  navLinks.forEach(function (a) { a.addEventListener('click', function () { if (nav.classList.contains('is-open')) setMenu(false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (!nav.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { setMenu(false); toggle.focus(); return; }
+    if (e.key === 'Tab') {
+      var focusables = navLinks.concat([toggle]);
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+
+  /* ---------- custom cursor (fine pointers only) ---------- */
+  if (finePointer && !reduceMotion) {
+    doc.classList.add('has-cursor');
+    var cur = $('.cursor');
+    var mx = -100, my = -100, cx = -100, cy = -100;
+    window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; cur.classList.add('is-on'); }, { passive: true });
+    (function loop() {
+      cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22;
+      cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      window.requestAnimationFrame(loop);
+    })();
+    $$('a, button').forEach(function (el) {
+      el.addEventListener('pointerenter', function () { cur.classList.add('is-hover'); });
+      el.addEventListener('pointerleave', function () { cur.classList.remove('is-hover'); });
+    });
+  }
+
+  /* ---------- subtle 3-D tilt on the identity card (fine pointers only) ---------- */
+  var card = $('.sys-card');
+  if (card && finePointer && !reduceMotion) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'rotateX(' + (-py * 6).toFixed(2) + 'deg) rotateY(' + (px * 8).toFixed(2) + 'deg)';
+    });
+    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  }
+
+  /* ---------- copy email ---------- */
+  var copyBtn = $('#copyEmail');
+  if (copyBtn) {
+    var label = copyBtn.querySelector('span');
+    var email = 'abiragarwal1501@gmail.com';
+    var reset = function (text) {
+      label.textContent = text;
+      copyBtn.classList.add('is-copied');
+      window.setTimeout(function () { label.textContent = 'Copy email'; copyBtn.classList.remove('is-copied'); }, 2000);
+    };
+    var fallbackCopy = function () {
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      reset(ok ? 'Copied' : 'Copy failed');
+    };
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () { reset('Copied'); }, fallbackCopy);
+      } else { fallbackCopy(); }
+    });
+  }
+
+  /* ---------- GitHub: recently updated public repositories (cached, with fallback) ---------- */
+  var list = $('#repoList');
+  if (list) {
+    var CACHE_KEY = 'abiros-repos-v1';
+    var TTL = 30 * 60 * 1000;
+    var fmt = function (iso) {
+      var d = new Date(iso);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
+    var el = function (tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    };
+    var render = function (repos) {
+      if (!repos.length) return;
+      list.textContent = '';
+      repos.forEach(function (r) {
+        var a = el('a', 'repo is-in');
+        a.href = r.html_url;
+        a.rel = 'noopener';
+        a.appendChild(el('span', 'repo__name', r.name));
+        if (r.description) a.appendChild(el('span', 'repo__desc', r.description));
+        var meta = [r.language || 'Repository', 'Updated ' + fmt(r.updated_at)].join(' · ');
+        a.appendChild(el('span', 'repo__meta', meta));
+        list.appendChild(a);
+      });
+    };
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+    if (cached && Date.now() - cached.t < TTL) {
+      render(cached.data);
+    } else if ('fetch' in window && 'AbortController' in window) {
+      var ctrl = new AbortController();
+      var timer = window.setTimeout(function () { ctrl.abort(); }, 5000);
+      fetch('https://api.github.com/users/AbirAgarwal/repos?sort=updated&per_page=12', {
+        headers: { Accept: 'application/vnd.github+json' }, signal: ctrl.signal
+      }).then(function (res) {
+        if (!res.ok) throw new Error('GitHub ' + res.status);
+        return res.json();
+      }).then(function (all) {
+        var repos = all.filter(function (r) { return !r.fork && !r.archived; }).slice(0, 6)
+          .map(function (r) { return { name: r.name, description: r.description, language: r.language, html_url: r.html_url, updated_at: r.updated_at }; });
+        if (repos.length) {
+          render(repos);
+          try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: repos })); } catch (e) {}
+        }
+      }).catch(function () { /* keep the saved list */ }).then(function () { window.clearTimeout(timer); });
+    }
+  }
+})();
