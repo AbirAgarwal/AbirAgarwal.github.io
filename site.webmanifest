@@ -1,0 +1,14 @@
+{
+  "name": "Abir Agarwal — ABIR.OS",
+  "short_name": "ABIR.OS",
+  "description": "Software developer, AI/ML enthusiast and founder of TantraYantra.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#0e0d0b",
+  "theme_color": "#0e0d0b",
+  "icons": [
+    { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
