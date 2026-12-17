@@ -416,4 +416,159 @@
       }).catch(function () { /* keep the saved list */ }).then(function () { window.clearTimeout(timer); });
     }
   }
+
+  /* ---------- cinematic Work reel + final contact reveal ----------
+     Scroll-linked, native scrolling only. Sticky stages are applied by CSS
+     when html has .cine-on (wide screens, motion allowed). Everything else
+     uses normal flow. Transforms and clip-path only. */
+  var cine = window.matchMedia('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+  var workSec = $('#work');
+  var finSec = $('#finale');
+  var portal = $('#workPortal');
+  var capsule = $('#workCapsule');
+  var intro = $('#workIntro');
+  var track = $('#workTrack');
+  var workCounter = $('#workCount');
+  var counterCur = workCounter ? workCounter.querySelector('.cur') : null;
+  var slides = track ? $$('.reel-slide', track) : [];
+  var frame = $('#finaleFrame');
+  var wordL = $('#finaleL');
+  var wordR = $('#finaleR');
+  var sheet = $('#contact');
+  var WORK_EXTRA = 2.4;   /* scroll distance in viewport heights */
+  var FIN_EXTRA = 3.0;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var smooth = function (y) { window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' }); };
+  var contactEnd = function () {
+    var r = finSec.getBoundingClientRect();
+    return window.scrollY + r.top + (finSec.offsetHeight - window.innerHeight);
+  };
+
+  var inlineTargets = [portal, capsule, intro, track, workCounter, frame, wordL, wordR, sheet]
+    .concat(slides.map(function (s) { return s; }))
+    .concat(slides.map(function (s) { return s.querySelector('.panel__media'); }))
+    .concat(slides.map(function (s) { return s.querySelector('.panel__body'); }))
+    .filter(Boolean);
+
+  function clearInline() {
+    inlineTargets.forEach(function (el) { el.removeAttribute('style'); });
+    if (frame) frame.removeAttribute('data-grow');
+  }
+
+  function sizeCine() {
+    var on = cine.matches;
+    doc.classList.toggle('cine-on', on);
+    if (!workSec || !finSec) return;
+    if (on) {
+      var vh = window.innerHeight;
+      workSec.style.height = Math.round(vh * (1 + WORK_EXTRA)) + 'px';
+      finSec.style.height = Math.round(vh * (1 + FIN_EXTRA)) + 'px';
+      if (frame) {
+        var w = frame.offsetWidth || 1;
+        frame.setAttribute('data-grow', String(Math.max(window.innerWidth, vh) / w * 1.15));
+      }
+    } else {
+      workSec.style.height = '';
+      finSec.style.height = '';
+      clearInline();
+    }
+    renderCine();
+  }
+
+  function renderCine() {
+    if (!cine.matches) return;
+    var vh = window.innerHeight;
+
+    /* Work: capsule grows into the dark reel, then slides move through it */
+    var wr = workSec.getBoundingClientRect();
+    var pw = clamp(-wr.top / (workSec.offsetHeight - vh), 0, 1);
+    var e1 = ease(clamp(pw / 0.3, 0, 1));
+    var k = 1 - e1;
+    portal.style.clipPath = 'inset(' + (42 * k).toFixed(2) + '% ' + (40 * k).toFixed(2) + '% round ' + Math.round(999 * k) + 'px)';
+    var done = e1 >= 0.995;
+    portal.style.visibility = done ? 'hidden' : 'visible';
+    capsule.style.opacity = clamp(1 - e1 * 3, 0, 1).toFixed(3);
+    intro.style.opacity = clamp(1 - e1 * 1.6, 0, 1).toFixed(3);
+    track.style.opacity = done ? '1' : '0';
+
+    var pr = clamp((pw - 0.3) / 0.7, 0, 1);
+    var pos = pr * (slides.length - 1);
+    track.style.transform = 'translate3d(0,' + (-pos * vh).toFixed(1) + 'px,0)';
+    slides.forEach(function (s, i) {
+      var d = pos - i;
+      var r = clamp(1 + d, 0, 1);
+      var m = s.querySelector('.panel__media');
+      var b = s.querySelector('.panel__body');
+      if (m) {
+        m.style.clipPath = 'inset(' + ((1 - r) * 45).toFixed(2) + '% 0 0 0)';
+        m.style.transform = 'scale(' + (1.12 - 0.12 * r).toFixed(3) + ')';
+      }
+      if (b) {
+        b.style.opacity = r.toFixed(3);
+        b.style.transform = 'translate3d(0,' + ((1 - r) * 70).toFixed(1) + 'px,0)';
+      }
+    });
+    if (counterCur) {
+      var idx = pos >= 0.5 ? '02' : '01';
+      if (counterCur.textContent !== idx) counterCur.textContent = idx;
+    }
+
+    /* Finale: framed mark expands to fill the screen, then the contact sheet rises over it */
+    var fr = finSec.getBoundingClientRect();
+    var pf = clamp(-fr.top / (finSec.offsetHeight - vh), 0, 1);
+    var ef = ease(clamp(pf / 0.3, 0, 1));
+    var ex = ease(clamp((pf - 0.3) / 0.3, 0, 1));
+    var es = ease(clamp((pf - 0.55) / 0.4, 0, 1));
+    var grow = parseFloat(frame.getAttribute('data-grow')) || 3;
+    frame.style.opacity = ef.toFixed(3);
+    frame.style.transform = 'translate(-50%,-50%) scale(' + ((0.55 + 0.45 * ef) * (1 + (grow - 1) * ex)).toFixed(4) + ')';
+    frame.style.borderRadius = ((1 - ex) * 4).toFixed(2) + 'px';
+    wordL.style.opacity = (ef * (1 - ex)).toFixed(3);
+    wordL.style.transform = 'translate3d(' + ((1 - ef) * -80 - ex * 40).toFixed(1) + 'px,-50%,0)';
+    wordR.style.opacity = (ef * (1 - ex)).toFixed(3);
+    wordR.style.transform = 'translate3d(' + ((1 - ef) * 80 + ex * 40).toFixed(1) + 'px,-50%,0)';
+    sheet.style.transform = 'translate3d(0,' + ((1 - es) * 100).toFixed(3) + '%,0)';
+  }
+
+  if (workSec && finSec && portal && track && frame && sheet) {
+    var cineTick = 0;
+    var cineLoop = function () {
+      cineTick = 0;
+      renderCine();
+    };
+    window.addEventListener('scroll', function () {
+      if (!cineTick) cineTick = window.requestAnimationFrame(cineLoop);
+    }, { passive: true });
+    window.addEventListener('resize', sizeCine, { passive: true });
+    if (cine.addEventListener) cine.addEventListener('change', sizeCine);
+    else if (cine.addListener) cine.addListener(sizeCine);
+    sizeCine();
+
+    /* keyboard focus into the concealed sheet brings it into view first */
+    sheet.addEventListener('focusin', function () {
+      if (!cine.matches) return;
+      var fr = finSec.getBoundingClientRect();
+      var pf = -fr.top / (finSec.offsetHeight - window.innerHeight);
+      if (pf < 0.98) {
+        /* jump at once and re-render, so the browser focus-scroll finds the form already in view */
+        window.scrollTo(0, contactEnd());
+        renderCine();
+      }
+    });
+
+    /* "Contact" links land on the fully revealed sheet, not the hidden start */
+    $$('a[href="#contact"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!cine.matches) return;
+        e.preventDefault();
+        smooth(contactEnd());
+        try { history.replaceState(null, '', '#contact'); } catch (err) {}
+      });
+    });
+    if (location.hash === '#contact' && cine.matches) {
+      window.setTimeout(function () { window.scrollTo(0, contactEnd()); }, 0);
+    }
+  }
+
 })();

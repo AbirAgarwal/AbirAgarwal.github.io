@@ -210,36 +210,16 @@
     </div>
   </section>
 
-  <!-- ============ WORK ============ -->
-  <section class="work" id="work" aria-labelledby="work-title">
-    <div class="work__head wrap">
-      <p class="work__pill reveal" aria-hidden="true"><span>W</span><span>O</span><span>R</span><span>K</span></p>
-      <div class="work__headtext">
-        <p class="label reveal">A collection of working software</p>
-        <h2 id="work-title" class="display display--xl reveal">Selected <em>work.</em></h2>
+  <!-- ============ WORK (cinematic reel) ============ -->
+  <section class="work-cine" id="work" aria-labelledby="work-title">
+    <div class="work-cine__stage">
+      <div class="work-cine__portal" id="workPortal" aria-hidden="true"><span class="work-cine__capsule" id="workCapsule">Work</span></div>
+      <div class="work-cine__intro" id="workIntro">
+        <p class="label">A collection of working software</p>
+        <h2 id="work-title" class="display display--xl">Selected <em>work.</em></h2>
       </div>
-    </div>
-
-    <nav class="work__index wrap" aria-label="Projects">
-      <a class="work__row" href="#p-drishtix" data-preview="drishtix">
-        <span class="work__n" aria-hidden="true">01</span>
-        <span class="work__name">DrishtiX</span>
-        <span class="work__cat">Desktop · Computer vision</span>
-        <span class="work__go" aria-hidden="true">View ↗</span>
-      </a>
-      <a class="work__row" href="#p-nova" data-preview="nova">
-        <span class="work__n" aria-hidden="true">02</span>
-        <span class="work__name">NOVA</span>
-        <span class="work__cat">Python · Voice assistant</span>
-        <span class="work__go" aria-hidden="true">View ↗</span>
-      </a>
-    </nav>
-    <div class="work__preview" id="workPreview" aria-hidden="true">
-      <img id="workPreviewImg" src="assets/img/drishtix-splash-640.webp" alt="" width="640" height="372" decoding="async">
-    </div>
-
-    <!-- 01 · DrishtiX -->
-    <article class="panel panel--drishtix" id="p-drishtix" aria-labelledby="p-drishtix-title">
+      <div class="work-cine__track" id="workTrack">
+        <article class="reel-slide panel panel--drishtix" id="p-drishtix" aria-labelledby="p-drishtix-title">
       <div class="panel__inner wrap">
         <p class="panel__num" aria-hidden="true">01</p>
         <div class="panel__media">
@@ -268,9 +248,7 @@
         </div>
       </div>
     </article>
-
-    <!-- 02 · NOVA -->
-    <article class="panel panel--nova" id="p-nova" aria-labelledby="p-nova-title">
+        <article class="reel-slide panel panel--nova" id="p-nova" aria-labelledby="p-nova-title">
       <div class="panel__inner wrap">
         <p class="panel__num" aria-hidden="true">02</p>
         <div class="panel__media panel__media--nova" aria-hidden="true">
@@ -302,6 +280,9 @@
         </div>
       </div>
     </article>
+      </div>
+      <p class="work-cine__count" id="workCount" aria-hidden="true"><span class="cur">01</span> / 02</p>
+    </div>
   </section>
 
   <!-- ============ TANTRAYANTRA ============ -->
@@ -389,43 +370,50 @@
     </div>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <p class="pill reveal"><span>Contact</span></p>
-      <h2 id="contact-title" class="display display--xl reveal">Let’s build something <em>useful.</em></h2>
-      <div class="contact__grid">
-        <div class="contact__side reveal">
-          <p class="contact__lede">I’m open to learning opportunities, collaboration, and conversations about AI, software development and practical technology projects.</p>
-          <div class="contact__email">
-            <a class="email" id="emailLink" href="mailto:abiragarwal1501@gmail.com?subject=Hello%20from%20ABIR.OS">abiragarwal1501@gmail.com</a>
-            <button class="pill-btn pill-btn--sm" id="copyEmail" type="button"><span>Copy email</span></button>
+  <!-- ============ FINALE: CONTACT REVEAL ============ -->
+  <section class="finale" id="finale" aria-label="Contact">
+    <div class="finale__stage">
+      <div class="finale__frame" id="finaleFrame" aria-hidden="true"><span class="finale__frame-label">ABIR.OS</span></div>
+      <p class="finale__word finale__word--l" id="finaleL" aria-hidden="true">Say</p>
+      <p class="finale__word finale__word--r" id="finaleR" aria-hidden="true">Hi.</p>
+      <div class="finale__sheet" id="contact" role="region" aria-labelledby="contact-title">
+        <div class="wrap finale__wrap">
+          <p class="pill"><span>Contact</span></p>
+          <h2 id="contact-title" class="display display--xl">Let’s build something <em>useful.</em></h2>
+          <div class="contact__grid">
+            <div class="contact__side">
+              <p class="contact__lede">I’m open to learning opportunities, collaboration, and conversations about AI, software development and practical technology projects.</p>
+              <div class="contact__email">
+                <a class="email" id="emailLink" href="mailto:abiragarwal1501@gmail.com?subject=Hello%20from%20ABIR.OS">abiragarwal1501@gmail.com</a>
+                <button class="pill-btn pill-btn--sm" id="copyEmail" type="button"><span>Copy email</span></button>
+              </div>
+              <ul class="contact__social">
+                <li><a href="https://github.com/AbirAgarwal" rel="noopener">GitHub ↗</a></li>
+                <li><a href="https://www.linkedin.com/in/abir-agarwal-27232a372" rel="noopener">LinkedIn ↗</a></li>
+              </ul>
+            </div>
+            <form class="form" id="contactForm" novalidate aria-describedby="form-note">
+              <div class="field">
+                <label for="f-name">Name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-err">
+                <p class="field__err" id="f-name-err" hidden>Please enter your name.</p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="f-email-err">
+                <p class="field__err" id="f-email-err" hidden>Please enter a valid email address.</p>
+              </div>
+              <div class="field">
+                <label for="f-msg">Message</label>
+                <textarea id="f-msg" name="message" rows="4" required maxlength="1500" aria-describedby="f-msg-err" placeholder="What would you like to talk about?"></textarea>
+                <p class="field__err" id="f-msg-err" hidden>Please write at least 10 characters.</p>
+              </div>
+              <button class="pill-btn pill-btn--solid pill-btn--block" type="submit">Send message <span aria-hidden="true">→</span></button>
+              <p class="form__note" id="form-note">This opens your email app with the message ready to send. Nothing is stored or sent by this website.</p>
+              <p class="form__status" id="formStatus" role="status" hidden></p>
+            </form>
           </div>
-          <ul class="contact__social">
-            <li><a href="https://github.com/AbirAgarwal" rel="noopener">GitHub ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/abir-agarwal-27232a372" rel="noopener">LinkedIn ↗</a></li>
-          </ul>
         </div>
-        <form class="form reveal" id="contactForm" novalidate aria-describedby="form-note">
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-err">
-            <p class="field__err" id="f-name-err" hidden>Please enter your name.</p>
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="f-email-err">
-            <p class="field__err" id="f-email-err" hidden>Please enter a valid email address.</p>
-          </div>
-          <div class="field">
-            <label for="f-msg">Message</label>
-            <textarea id="f-msg" name="message" rows="4" required maxlength="1500" aria-describedby="f-msg-err" placeholder="What would you like to talk about?"></textarea>
-            <p class="field__err" id="f-msg-err" hidden>Please write at least 10 characters.</p>
-          </div>
-          <button class="pill-btn pill-btn--solid pill-btn--block" type="submit">Send message <span aria-hidden="true">→</span></button>
-          <p class="form__note" id="form-note">This opens your email app with the message ready to send. Nothing is stored or sent by this website.</p>
-          <p class="form__status" id="formStatus" role="status" hidden></p>
-        </form>
       </div>
     </div>
   </section>
