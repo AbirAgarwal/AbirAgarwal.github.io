@@ -428,6 +428,9 @@
   var capsule = $('#workCapsule');
   var intro = $('#workIntro');
   var track = $('#workTrack');
+  var doors = $('#workDoors');
+  var doorL = $('#doorL');
+  var doorR = $('#doorR');
   var workCounter = $('#workCount');
   var counterCur = workCounter ? workCounter.querySelector('.cur') : null;
   var slides = track ? $$('.reel-slide', track) : [];
@@ -492,6 +495,13 @@
     intro.style.opacity = clamp(1 - e1 * 1.6, 0, 1).toFixed(3);
     track.style.opacity = done ? '1' : '0';
 
+    /* Doors: once the capsule is open, the two project doors part to reveal the reel */
+    var pd = ease(clamp((pw - 0.3) / 0.14, 0, 1));
+    doors.style.visibility = done ? 'visible' : 'hidden';
+    doorL.style.transform = 'translate3d(' + (-pd * 100).toFixed(2) + '%,0,0)';
+    doorR.style.transform = 'translate3d(' + (pd * 100).toFixed(2) + '%,0,0)';
+    doors.style.display = pd >= 1 ? 'none' : '';
+
     var pr = clamp((pw - 0.3) / 0.7, 0, 1);
     var pos = pr * (slides.length - 1);
     track.style.transform = 'translate3d(0,' + (-pos * vh).toFixed(1) + 'px,0)';
@@ -533,6 +543,36 @@
     wordR.style.opacity = (ef * (1 - ex)).toFixed(3);
     wordR.style.transform = 'translate3d(' + ((1 - ef) * 80 + ex * 40).toFixed(1) + 'px,-50%,0)';
     sheet.style.transform = 'translate3d(0,' + ((1 - es) * 100).toFixed(3) + '%,0)';
+  }
+
+  /* Journey timeline: the spine fills and each entry lights as it is reached */
+  var jList = $('.journey__list');
+  var jFill = $('#journeyFill');
+  var jRows = jList ? $$('.jrow', jList) : [];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var journeyTick = 0;
+  function renderJourney() {
+    journeyTick = 0;
+    if (!jList || !jFill) return;
+    var vh = window.innerHeight;
+    if (reduceMotion.matches) {
+      jFill.style.transform = 'scaleY(1)';
+      jRows.forEach(function (row) { row.classList.add('is-on'); });
+      return;
+    }
+    var rect = jList.getBoundingClientRect();
+    var p = clamp((vh * 0.7 - rect.top) / rect.height, 0, 1);
+    jFill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+    jRows.forEach(function (row) {
+      row.classList.toggle('is-on', row.getBoundingClientRect().top < vh * 0.7);
+    });
+  }
+  if (jList) {
+    window.addEventListener('scroll', function () {
+      if (!journeyTick) journeyTick = window.requestAnimationFrame(renderJourney);
+    }, { passive: true });
+    window.addEventListener('resize', renderJourney, { passive: true });
+    renderJourney();
   }
 
   if (workSec && finSec && portal && track && frame && sheet) {
