@@ -309,12 +309,6 @@ p{text-wrap:pretty}
 .to-top:hover{color:var(--signal-hi)}
 .footer__word{font-family:var(--display);font-weight:800;font-size:clamp(2rem, 14vw, 26rem);line-height:.78;text-transform:uppercase;text-align:center;color:var(--ink);margin:clamp(24px, 4vw, 48px) 0 -.04em;white-space:nowrap;user-select:none;pointer-events:none;letter-spacing:-.005em}
 
-/* ---------- custom cursor (fine pointers, JS-enabled only) ---------- */
-.cursor{display:none;position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#0b1020;mix-blend-mode:difference;pointer-events:none;z-index:250;opacity:0;transition:opacity .3s,width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease)}
-.has-cursor .cursor{display:block}
-.has-cursor .cursor.is-on{opacity:1}
-.has-cursor .cursor.is-hover{width:72px;height:72px;margin:-36px 0 0 -36px}
-.has-cursor, .has-cursor a, .has-cursor button{cursor:none}
 
 /* ---------- reveal ---------- */
 .js .reveal{opacity:0;transform:translate3d(0,36px,0);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms)}
@@ -341,7 +335,7 @@ p{text-wrap:pretty}
   .hero__os{display:none}
 }
 @media (max-width: 1100px){
-  .panel__inner,.panel--nova .panel__inner{grid-template-columns:1fr}
+  .panel__inner,.panel--nova .panel__inner{grid-template-columns:minmax(0,1fr)}
   .panel--nova .panel__media{order:0}
   .panel__num{font-size:clamp(7rem, 30vw, 14rem)}
   .studio__grid{grid-template-columns:1fr}
@@ -409,7 +403,6 @@ p{text-wrap:pretty}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0ms !important}
   .js .reveal{opacity:1;transform:none}
   .loader{display:none}
-  .cursor{display:none !important}
   .marquee__track{animation:none}
   .hero__frame{opacity:1}
   .hero__word{transform:none}
@@ -474,3 +467,8 @@ p{text-wrap:pretty}
 .contact-reveal{position:relative}
 @media (min-width: 900px){.hero__scroll{left:clamp(300px, 30vw, 460px);right:auto}}
 @media (min-width: 900px){.contact-sec .email{font-size:clamp(1.2rem, 2.1vw, 1.9rem);white-space:nowrap}}
+
+/* Work: the capsule is a saffron pill so it reads on the midnight portal */
+.cine-on .work-cine__capsule{background:var(--signal);color:var(--paper);padding:.42em .95em .4em;border-radius:999px}
+@media (max-width: 600px){.panel__title{font-size:clamp(2.6rem, 10.5vw, 4rem)}}
+.cine-on .work-cine__capsule{font-size:clamp(1.5rem, 2.4vw, 2.2rem);padding:.4em .9em .36em}
