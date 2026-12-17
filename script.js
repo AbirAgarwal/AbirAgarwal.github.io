@@ -451,7 +451,6 @@
     portal.style.visibility = done ? 'hidden' : 'visible';
     capsule.style.opacity = clamp(1 - e1 * 3, 0, 1).toFixed(3);
     intro.style.opacity = clamp(1 - e1 * 1.6, 0, 1).toFixed(3);
-    track.style.opacity = done ? '1' : '0';
 
     /* Doors: once the capsule is open, the two project doors part to reveal the reel */
     var pd = ease(clamp((pw - 0.3) / 0.14, 0, 1));
@@ -459,7 +458,11 @@
     doorL.style.transform = 'translate3d(' + (-pd * 100).toFixed(2) + '%,0,0)';
     doorR.style.transform = 'translate3d(' + (pd * 100).toFixed(2) + '%,0,0)';
     doors.style.display = pd >= 1 ? 'none' : '';
-    doors.style.background = 'rgba(11,16,32,' + (1 - pd).toFixed(3) + ')';
+    /* the reel fades in as the doors part, so no product slides under a door */
+    track.style.opacity = clamp((pd - 0.6) / 0.4, 0, 1).toFixed(3);
+    /* door labels fade as the doors open, so a name never leaves with a door */
+    doorL.firstElementChild.style.opacity = clamp(1 - pd * 2, 0, 1).toFixed(3);
+    doorR.firstElementChild.style.opacity = clamp(1 - pd * 2, 0, 1).toFixed(3);
 
     var pr = clamp((pw - 0.3) / 0.7, 0, 1);
     var pos = pr * (slides.length - 1);
