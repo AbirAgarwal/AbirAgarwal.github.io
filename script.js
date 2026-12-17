@@ -501,6 +501,7 @@
     doorL.style.transform = 'translate3d(' + (-pd * 100).toFixed(2) + '%,0,0)';
     doorR.style.transform = 'translate3d(' + (pd * 100).toFixed(2) + '%,0,0)';
     doors.style.display = pd >= 1 ? 'none' : '';
+    doors.style.background = 'rgba(11,16,32,' + (1 - pd).toFixed(3) + ')';
 
     var pr = clamp((pw - 0.3) / 0.7, 0, 1);
     var pos = pr * (slides.length - 1);
