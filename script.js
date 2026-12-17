@@ -247,9 +247,9 @@
       var t = (now - t0) / 1000 + (window.scrollY || 0) * 0.0016;
       var N = size < 420 ? 26 : 36;
       var cell = size / N;
-      ctx.fillStyle = '#e4e3de';
+      ctx.fillStyle = '#121a2e';
       ctx.fillRect(0, 0, size, size);
-      ctx.fillStyle = '#0b0b0b';
+      ctx.fillStyle = '#ece5d3';
       ctx.beginPath();
       for (var j = 0; j < N; j++) {
         for (var i = 0; i < N; i++) {
@@ -520,10 +520,14 @@
     var ef = ease(clamp(pf / 0.3, 0, 1));
     var ex = ease(clamp((pf - 0.3) / 0.3, 0, 1));
     var es = ease(clamp((pf - 0.55) / 0.4, 0, 1));
-    var grow = parseFloat(frame.getAttribute('data-grow')) || 3;
+    var vw = window.innerWidth;
+    var sq = Math.min(vw * 0.34, 480);
+    var base = sq * (0.55 + 0.45 * ef);
+    var size = base + (Math.max(vw, vh) * 1.15 - base) * ex;
+    var ix = Math.max(0, (vw - size) / 2);
+    var iy = Math.max(0, (vh - size) / 2);
     frame.style.opacity = ef.toFixed(3);
-    frame.style.transform = 'translate(-50%,-50%) scale(' + ((0.55 + 0.45 * ef) * (1 + (grow - 1) * ex)).toFixed(4) + ')';
-    frame.style.borderRadius = ((1 - ex) * 4).toFixed(2) + 'px';
+    frame.style.clipPath = 'inset(' + iy.toFixed(1) + 'px ' + ix.toFixed(1) + 'px round ' + ((1 - ex) * 4).toFixed(2) + 'px)';
     wordL.style.opacity = (ef * (1 - ex)).toFixed(3);
     wordL.style.transform = 'translate3d(' + ((1 - ef) * -80 - ex * 40).toFixed(1) + 'px,-50%,0)';
     wordR.style.opacity = (ef * (1 - ex)).toFixed(3);
