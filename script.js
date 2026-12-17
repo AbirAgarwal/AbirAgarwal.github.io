@@ -1,4 +1,4 @@
-/* ABIR.OS — interactions. Progressive enhancement: the page is readable without this file. */
+/* ABIR.OS V2 — interactions. Progressive enhancement: the page is readable without this file. */
 (function () {
   'use strict';
 
@@ -6,6 +6,7 @@
   doc.classList.replace('no-js', 'js');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var EMAIL = 'abiragarwal1501@gmail.com';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -38,7 +39,6 @@
         i = Math.min(i + 1, steps.length - 1);
         introStatus.textContent = steps[i];
       }, 480);
-      // Force a reflow so the bar transition runs.
       void introBar.offsetWidth;
       introBar.style.transform = 'scaleX(1)';
       var done = window.setTimeout(function () { window.clearInterval(stepTimer); finishIntro(); }, 1500);
@@ -52,11 +52,12 @@
     doc.classList.add('ready');
   }
 
-  /* ---------- header, progress and scroll-spy ---------- */
+  /* ---------- header, progress, scroll-spy and parallax ---------- */
   var header = $('#siteHeader');
   var progress = $('#progress');
   var navLinks = $$('#siteNav a[data-spy]');
   var spyTargets = navLinks.map(function (a) { return $('#' + a.getAttribute('data-spy')); }).filter(Boolean);
+  var parallaxEls = $$('[data-parallax]');
   var ticking = false;
 
   function onScroll() {
@@ -74,8 +75,8 @@
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
 
-    if (!reduceMotion) {
-      $$('[data-parallax]').forEach(function (el) {
+    if (!reduceMotion && y < window.innerHeight * 1.5) {
+      parallaxEls.forEach(function (el) {
         var f = parseFloat(el.getAttribute('data-parallax')) || 0;
         el.style.setProperty('--py', (y * f).toFixed(1) + 'px');
       });
@@ -88,7 +89,11 @@
   onScroll();
 
   /* ---------- reveal on scroll ---------- */
-  var revealEls = $$('.reveal, .timeline li');
+  var revealEls = $$('.reveal, .timeline, .timeline__item');
+  // Stagger siblings slightly so grouped items land in sequence.
+  $$('.skill-grid, .cred-grid, .repo-list, .services, .project-index').forEach(function (group) {
+    $$('.reveal', group).forEach(function (el, idx) { el.style.setProperty('--d', Math.min(idx, 6) * 70 + 'ms'); });
+  });
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -116,9 +121,12 @@
       if (open) background[i].setAttribute('inert', ''); else background[i].removeAttribute('inert');
     }
     if (open) {
-      // Defer so the newly visible links are focusable when focus moves.
       void nav.offsetWidth;
       if (navLinks[0]) navLinks[0].focus();
+      // Focus again once the menu has painted, so focus is not lost to the toggle that opened it.
+      window.setTimeout(function () {
+        if (nav.classList.contains('is-open') && navLinks[0] && !nav.contains(document.activeElement)) navLinks[0].focus();
+      }, 80);
     } else if (!keepFocus) {
       toggle.focus();
     }
@@ -138,9 +146,9 @@
       else if (!e.shiftKey && idx === focusables.length - 1) { e.preventDefault(); first.focus(); }
     }
   });
-  window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) setMenu(false, true); });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', function (m) { if (m.matches) setMenu(false, true); });
 
-  /* ---------- custom cursor (fine pointers only) ---------- */
+  /* ---------- custom cursor (fine pointers only, never on touch) ---------- */
   if (finePointer && !reduceMotion) {
     doc.classList.add('has-cursor');
     var cur = $('.cursor');
@@ -157,23 +165,27 @@
     });
   }
 
-  /* ---------- subtle 3-D tilt on the identity card (fine pointers only) ---------- */
-  var card = $('.sys-card');
-  if (card && finePointer && !reduceMotion) {
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = 'rotateX(' + (-py * 6).toFixed(2) + 'deg) rotateY(' + (px * 8).toFixed(2) + 'deg)';
+  /* ---------- subtle 3-D tilt on framed visuals (fine pointers only) ---------- */
+  if (finePointer && !reduceMotion) {
+    $$('[data-tilt]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--rx', (-py * 5).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
     });
-    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
   }
 
   /* ---------- copy email ---------- */
   var copyBtn = $('#copyEmail');
   if (copyBtn) {
     var label = copyBtn.querySelector('span');
-    var email = 'abiragarwal1501@gmail.com';
     var reset = function (text) {
       label.textContent = text;
       copyBtn.classList.add('is-copied');
@@ -181,7 +193,7 @@
     };
     var fallbackCopy = function () {
       var ta = document.createElement('textarea');
-      ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      ta.value = EMAIL; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) {}
@@ -190,19 +202,64 @@
     };
     copyBtn.addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function () { reset('Copied'); }, fallbackCopy);
+        navigator.clipboard.writeText(EMAIL).then(function () { reset('Copied'); }, fallbackCopy);
       } else { fallbackCopy(); }
     });
   }
 
-  /* ---------- GitHub: recently updated public repositories (cached, with fallback) ---------- */
+  /* ---------- contact form: validation, then a transparent mailto link (no backend) ---------- */
+  var form = $('#contactForm');
+  if (form) {
+    var status = $('#formStatus');
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var fields = {
+      name: { el: $('#f-name'), err: $('#f-name-err'), ok: function (v) { return v.length > 0; } },
+      email: { el: $('#f-email'), err: $('#f-email-err'), ok: function (v) { return emailRe.test(v); } },
+      message: { el: $('#f-msg'), err: $('#f-msg-err'), ok: function (v) { return v.length >= 10; } }
+    };
+    var keys = Object.keys(fields);
+    var check = function (key) {
+      var f = fields[key];
+      var valid = f.ok(f.el.value.trim());
+      f.el.setAttribute('aria-invalid', String(!valid));
+      f.err.hidden = valid;
+      return valid;
+    };
+    keys.forEach(function (k) {
+      fields[k].el.addEventListener('blur', function () { if (fields[k].el.value) check(k); });
+      fields[k].el.addEventListener('input', function () { if (fields[k].el.getAttribute('aria-invalid') === 'true') check(k); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var results = keys.map(check);
+      if (results.indexOf(false) !== -1) {
+        var bad = keys.filter(function (k) { return fields[k].el.getAttribute('aria-invalid') === 'true'; })[0];
+        fields[bad].el.focus();
+        return;
+      }
+      var name = fields.name.el.value.trim();
+      var from = fields.email.el.value.trim();
+      var message = fields.message.el.value.trim();
+      var subject = 'Website enquiry from ' + name;
+      var body = 'Name: ' + name + '\nEmail: ' + from + '\n\n' + message;
+      var url = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      status.hidden = false;
+      if (url.length <= 1900) {
+        window.location.href = url;
+        status.textContent = 'Your email app should open with the message ready. If nothing opens, email ' + EMAIL + ' directly.';
+      } else {
+        status.textContent = 'That message is too long for an email link. Please shorten it, or email ' + EMAIL + ' directly.';
+      }
+    });
+  }
+
+  /* ---------- GitHub: recently updated public repositories (cached, with saved fallback) ---------- */
   var list = $('#repoList');
   if (list) {
-    var CACHE_KEY = 'abiros-repos-v1';
+    var CACHE_KEY = 'abiros-repos-v2';
     var TTL = 30 * 60 * 1000;
     var fmt = function (iso) {
-      var d = new Date(iso);
-      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     };
     var el = function (tag, cls, text) {
       var n = document.createElement(tag);
@@ -219,8 +276,11 @@
         a.rel = 'noopener';
         a.appendChild(el('span', 'repo__name', r.name));
         if (r.description) a.appendChild(el('span', 'repo__desc', r.description));
-        var meta = [r.language || 'Repository', 'Updated ' + fmt(r.updated_at)].join(' · ');
-        a.appendChild(el('span', 'repo__meta', meta));
+        a.appendChild(el('span', 'repo__meta', [r.language || 'Repository', 'Updated ' + fmt(r.updated_at)].join(' · ')));
+        if (typeof r.stars === 'number' && r.stars > 0) {
+          var stars = el('span', 'repo__stars', '★ ' + r.stars + (r.stars === 1 ? ' star' : ' stars'));
+          a.appendChild(stars);
+        }
         list.appendChild(a);
       });
     };
@@ -238,7 +298,9 @@
         return res.json();
       }).then(function (all) {
         var repos = all.filter(function (r) { return !r.fork && !r.archived; }).slice(0, 6)
-          .map(function (r) { return { name: r.name, description: r.description, language: r.language, html_url: r.html_url, updated_at: r.updated_at }; });
+          .map(function (r) {
+            return { name: r.name, description: r.description, language: r.language, html_url: r.html_url, updated_at: r.updated_at, stars: r.stargazers_count };
+          });
         if (repos.length) {
           render(repos);
           try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: repos })); } catch (e) {}
