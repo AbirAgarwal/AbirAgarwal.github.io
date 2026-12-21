@@ -474,6 +474,31 @@ p{text-wrap:pretty}
 @media (max-width: 600px){.panel__title{font-size:clamp(2.6rem, 10.5vw, 4rem)}}
 .cine-on .work-cine__capsule{font-size:clamp(1.5rem, 2.4vw, 2.2rem);padding:.4em .9em .36em}
 .panel__body{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- legal pages (privacy) ---------- */
+.legal-page{background:var(--paper)}
+.legal-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px var(--gutter);border-bottom:1px solid var(--line)}
+.legal-brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.legal-brand span{color:var(--signal)}
+.legal{padding:clamp(56px,8vw,110px) 0 clamp(64px,8vw,110px)}
+.legal-wrap{max-width:780px}
+.legal-kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.legal-title{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,1.4rem + 4vw,4.2rem);line-height:1;letter-spacing:-.02em;margin:0 0 12px}
+.legal-meta{font-family:var(--mono);font-size:.8rem;color:var(--mute);margin-bottom:40px}
+.legal-body{color:var(--ink);font-size:1rem;line-height:1.75;opacity:.92}
+.legal-body h2{font-family:var(--display);font-weight:700;font-size:1.2rem;margin:40px 0 12px;color:var(--ink)}
+.legal-body p{margin:0 0 14px}
+.legal-body ul{margin:0 0 16px;padding-left:20px;list-style:disc}
+.legal-body li{margin:0 0 8px}
+.legal-body strong{font-weight:600}
+.legal-body a{color:var(--signal-hi);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;padding-block:4px}
+.legal-body .todo{display:inline;padding:1px 6px;border-radius:6px;background:rgba(255,159,28,.14);color:var(--signal-hi);font-family:var(--mono);font-size:.82em}
+.legal-nav{margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.legal-footer{border-top:1px solid var(--line);padding:22px 0}
+.legal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.legal-foot .fine{color:var(--mute)}
+.legal .ulink,.legal-footer .ulink{color:var(--ink)}
+.legal .ulink:hover,.legal-footer .ulink:hover{color:var(--signal-hi)}
 /* Work reel: tighter type and spacing so the copy sits calmly beside the media */
 .cine-on .work-cine .reel-slide .panel__title{font-size:clamp(3rem, 6.2vw, 5.8rem)}
 .cine-on .work-cine .reel-slide .panel__tagline{font-size:clamp(1.2rem, 1.9vw, 1.5rem)}
@@ -483,3 +508,4 @@ p{text-wrap:pretty}
 .cine-on .work-cine .reel-slide .panel__body{gap:10px}
 .cine-on .work-cine .reel-slide .tags{gap:6px}
 .cine-on .work-cine .reel-slide .tags li{font-size:.68rem;padding:4px 10px}
+
