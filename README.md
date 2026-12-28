@@ -30,7 +30,7 @@ ABIR.OS is a personal website. It is not a company, a registered business, or a 
 | `styles.css` | Design system and responsive layout |
 | `script.js` | Intro animation, scroll reveals, navigation, contact form, GitHub repository list |
 | `assets/fonts/` | Self-hosted Syne, Geist, Geist Mono, Fraunces and Anton fonts, with licences |
-| `assets/img/` | Favicon, Apple touch icon, social-share image and the DrishtiX screenshot |
+| `assets/img/` | Favicon, Apple touch icon, social-share image and the DrishtiX splash image |
 | `site.webmanifest` | Web app manifest |
 | `robots.txt`, `sitemap.xml` | Search engine crawling and indexing |
 
