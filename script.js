@@ -348,7 +348,16 @@
   /* ---------- GitHub: recently updated public repositories (cached, saved fallback) ---------- */
   var list = $('#repoList');
   if (list) {
-    var CACHE_KEY = 'abiros-repos-v3';
+    var CACHE_KEY = 'abiros-repos-v4';
+    /* Repositories kept out of the portfolio list (they remain on GitHub). */
+    var HIDDEN_REPOS = ['ncert-biology-dataset-explorer'];
+    /* Wording for listed repositories, matching the saved list in index.html. */
+    var REPO_TEXT = {
+      'Camera-Steering-System': {
+        description: 'A computer-vision-powered virtual steering system that allows users to control a driving simulator using hand gestures detected through a webcam.',
+        meta: 'Python, OpenCV, MediaPipe'
+      }
+    };
     var TTL = 30 * 60 * 1000;
     var fmt = function (iso) {
       return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -388,9 +397,9 @@
         if (!res.ok) throw new Error('GitHub ' + res.status);
         return res.json();
       }).then(function (all) {
-        var repos = all.filter(function (r) { return !r.fork && !r.archived; }).slice(0, 6)
+        var repos = all.filter(function (r) { return !r.fork && !r.archived && HIDDEN_REPOS.indexOf(r.name) === -1; }).slice(0, 6)
           .map(function (r) {
-            return { name: r.name, description: r.description, language: r.language, html_url: r.html_url, updated_at: r.updated_at, stars: r.stargazers_count };
+            return { name: r.name, description: REPO_TEXT[r.name] ? REPO_TEXT[r.name].description : r.description, language: REPO_TEXT[r.name] ? REPO_TEXT[r.name].meta : r.language, html_url: r.html_url, updated_at: r.updated_at, stars: r.stargazers_count };
           });
         if (repos.length) {
           render(repos);
